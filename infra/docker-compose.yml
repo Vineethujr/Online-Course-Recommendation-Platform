@@ -1,0 +1,82 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: lms
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d lms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  meili:
+    image: getmeili/meilisearch:latest
+    environment:
+      MEILI_NO_ANALYTICS: "true"
+    ports:
+      - "7700:7700"
+    volumes:
+      - meilidata:/meili_data
+
+  reco:
+    build:
+      context: ../apps/reco
+    ports:
+      - "8000:8000"
+
+  api:
+    build:
+      context: ../apps/api
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres@db:5432/lms
+      JWT_SECRET: change-me
+      MEILI_HOST: http://meili:7700
+      REDIS_URL: redis://redis:6379
+      RECO_URL: http://reco:8000
+      USE_LOCAL_DB: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      meili:
+        condition: service_started
+      reco:
+        condition: service_started
+    ports:
+      - "3001:3001"
+
+  web:
+    build:
+      context: ../apps/web
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      API_INTERNAL_URL: http://api:3001
+      RECO_INTERNAL_URL: http://reco:8000
+    depends_on:
+      - api
+      - reco
+    ports:
+      - "3000:3000"
+
+volumes:
+  pgdata:
+  meilidata:

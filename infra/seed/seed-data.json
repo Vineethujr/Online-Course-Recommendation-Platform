@@ -1,0 +1,470 @@
+{
+  "users": [
+    {
+      "id": "u_student_1",
+      "email": "student@lms.dev",
+      "name": "Alex Rivera",
+      "role": "STUDENT",
+      "passwordPlain": "Student123!"
+    },
+    {
+      "id": "u_student_2",
+      "email": "maya@lms.dev",
+      "name": "Maya Lin",
+      "role": "STUDENT",
+      "passwordPlain": "Student123!"
+    },
+    {
+      "id": "u_student_3",
+      "email": "jordan@lms.dev",
+      "name": "Jordan Patel",
+      "role": "STUDENT",
+      "passwordPlain": "Student123!"
+    },
+    {
+      "id": "u_student_4",
+      "email": "sofia@lms.dev",
+      "name": "Sofia Chen",
+      "role": "STUDENT",
+      "passwordPlain": "Student123!"
+    },
+    {
+      "id": "u_instructor_1",
+      "email": "instructor@lms.dev",
+      "name": "Dr. Elena Vance",
+      "role": "INSTRUCTOR",
+      "passwordPlain": "Instructor123!"
+    },
+    {
+      "id": "u_admin_1",
+      "email": "admin@lms.dev",
+      "name": "Samir Mehta",
+      "role": "ADMIN",
+      "passwordPlain": "Admin123!"
+    }
+  ],
+  "skills": [
+    "Python",
+    "Machine Learning",
+    "React",
+    "TypeScript",
+    "Next.js",
+    "PostgreSQL",
+    "NestJS",
+    "FastAPI",
+    "Docker",
+    "System Design",
+    "Data Visualization",
+    "NLP",
+    "Deep Learning",
+    "SQL"
+  ],
+  "courses": [
+    {
+      "id": "c_python_ml",
+      "title": "Python & Machine Learning Foundations",
+      "subtitle": "From NumPy and Pandas to production-ready scikit-learn pipelines",
+      "desc": "Master Python data manipulation, feature engineering, supervised and unsupervised learning, and model evaluation with scikit-learn.",
+      "level": "BEGINNER",
+      "skills": ["Python", "Machine Learning", "Data Visualization"],
+      "tags": ["ai", "python", "data-science", "scikit-learn"],
+      "thumbUrl": "https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=800&q=80",
+      "authorId": "u_instructor_1",
+      "lessons": [
+        {
+          "id": "l_py_1",
+          "title": "Vectorized Data Wrangling with NumPy & Pandas",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+          "contentMd": "# Vectorized Data Wrangling\n\nLearn how to clean, transform, and aggregate tabular datasets cleanly using **Pandas** DataFrames and **NumPy** arrays.\n\n- Avoiding slow row-wise loops\n- Handling missing values cleanly\n- Building reproducible preprocessing steps",
+          "order": 1,
+          "durationS": 120
+        },
+        {
+          "id": "l_py_2",
+          "title": "Feature Engineering & Cross-Validation",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+          "contentMd": "# Feature Engineering & Cross-Validation\n\nAvoid data leakage with `Pipeline` and `ColumnTransformer` in `scikit-learn`.\n\n1. Split train/validation/test sets first\n2. Fit scalers and encoders only on training folds\n3. Evaluate with stratified k-fold cross-validation",
+          "order": 2,
+          "durationS": 150
+        }
+      ],
+      "quiz": {
+        "id": "q_python_ml",
+        "lessonId": "l_py_2",
+        "title": "ML Foundations Mastery Check",
+        "passPct": 70,
+        "items": [
+          {
+            "q": "Why should feature scalers be fit only on the training split?",
+            "options": [
+              "To prevent data leakage from the test distribution",
+              "To reduce disk storage of the model",
+              "Because scikit-learn cannot transform test arrays",
+              "To increase training loss intentionally"
+            ],
+            "answerIndex": 0
+          },
+          {
+            "q": "Which scikit-learn utility chains preprocessing and an estimator safely?",
+            "options": ["DataFrame", "Pipeline", "GridSearch", "Tokenizer"],
+            "answerIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c_fastapi_reco",
+      "title": "Recommendation Systems with FastAPI",
+      "subtitle": "Build hybrid TF-IDF, collaborative filtering & ALS microservices",
+      "desc": "Design and deploy low-latency recommendation engines combining content-based TF-IDF similarity, co-occurrence matrices, and FastAPI endpoints.",
+      "level": "INTERMEDIATE",
+      "skills": ["Python", "FastAPI", "Machine Learning"],
+      "tags": ["recommender", "fastapi", "tfidf", "collaborative-filtering"],
+      "thumbUrl": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80",
+      "authorId": "u_instructor_1",
+      "lessons": [
+        {
+          "id": "l_reco_1",
+          "title": "Content-Based Similarity with TF-IDF",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+          "contentMd": "# TF-IDF Item Similarity\n\nRepresent course titles, descriptions, and tags as sparse n-gram vectors and compute cosine similarity for instant cold-start item matching.",
+          "order": 1,
+          "durationS": 100
+        },
+        {
+          "id": "l_reco_2",
+          "title": "Co-Occurrence & Hybrid Ranking",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+          "contentMd": "# Hybrid Candidate Generation\n\nBlend behavioral co-occurrence with content similarity and skill-gap boosts so new and popular courses are balanced.",
+          "order": 2,
+          "durationS": 110
+        }
+      ],
+      "quiz": {
+        "id": "q_fastapi_reco",
+        "lessonId": "l_reco_2",
+        "title": "Hybrid Recommender Quiz",
+        "passPct": 70,
+        "items": [
+          {
+            "q": "What solves the cold-start problem for brand-new courses with zero interactions?",
+            "options": [
+              "Deleting the course from the catalog",
+              "Content-based similarity using metadata and TF-IDF",
+              "Waiting 6 months before indexing",
+              "Only using user IDs"
+            ],
+            "answerIndex": 1
+          },
+          {
+            "q": "Why combine candidate generation with a re-ranking stage?",
+            "options": [
+              "To balance recall, relevance, novelty, and diversity",
+              "To make responses slower",
+              "To remove all user history",
+              "To bypass database indexes"
+            ],
+            "answerIndex": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "c_nextjs_ts",
+      "title": "Modern Next.js & TypeScript Web Apps",
+      "subtitle": "App Router, Server Components, Tailwind CSS & state patterns",
+      "desc": "Build fast, accessible full-stack React applications with Next.js App Router, strict TypeScript, and Tailwind CSS.",
+      "level": "BEGINNER",
+      "skills": ["React", "TypeScript", "Next.js"],
+      "tags": ["frontend", "nextjs", "react", "tailwind"],
+      "thumbUrl": "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80",
+      "authorId": "u_instructor_1",
+      "lessons": [
+        {
+          "id": "l_next_1",
+          "title": "App Router Architecture & Layouts",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+          "contentMd": "# Next.js App Router\n\nOrganize routes cleanly using nested layouts, loading skeletons, and typed API clients.",
+          "order": 1,
+          "durationS": 90
+        },
+        {
+          "id": "l_next_2",
+          "title": "Interactive Client Views & Tailwind Patterns",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+          "contentMd": "# Responsive Course Grids\n\nCraft responsive cards, modals, and progress indicators with Tailwind utility classes.",
+          "order": 2,
+          "durationS": 95
+        }
+      ],
+      "quiz": {
+        "id": "q_nextjs_ts",
+        "lessonId": "l_next_2",
+        "title": "Next.js & TypeScript Check",
+        "passPct": 70,
+        "items": [
+          {
+            "q": "Which directive marks a component that uses React hooks like useState in the App Router?",
+            "options": ["'use strict'", "'use client'", "'use server'", "'use browser'"],
+            "answerIndex": 1
+          },
+          {
+            "q": "What benefit does TypeScript bring to API integration?",
+            "options": [
+              "Compile-time contract checking on request/response payloads",
+              "Automatic database migration",
+              "Zero bundle size",
+              "Built-in video encoding"
+            ],
+            "answerIndex": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "c_nestjs_prisma",
+      "title": "NestJS & Prisma Backend Engineering",
+      "subtitle": "Modular REST APIs, JWT auth, DTO validation & PostgreSQL",
+      "desc": "Architect scalable Node.js microservices with NestJS modules, Prisma ORM, JWT guards, role-based access control, and PostgreSQL.",
+      "level": "INTERMEDIATE",
+      "skills": ["NestJS", "TypeScript", "PostgreSQL", "SQL"],
+      "tags": ["backend", "nestjs", "prisma", "postgres", "api"],
+      "thumbUrl": "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=800&q=80",
+      "authorId": "u_instructor_1",
+      "lessons": [
+        {
+          "id": "l_nest_1",
+          "title": "Prisma Schema Modeling & Relations",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+          "contentMd": "# Normalized LMS Schemas\n\nModel 1:N and M:N relationships cleanly with Prisma composite unique keys and cascade rules.",
+          "order": 1,
+          "durationS": 100
+        },
+        {
+          "id": "l_nest_2",
+          "title": "JWT Guards, RBAC & Validation Pipes",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+          "contentMd": "# Securing Endpoints\n\nProtect instructor and student routes with Passport JWT guards, role decorators, and `class-validator` DTOs.",
+          "order": 2,
+          "durationS": 105
+        }
+      ],
+      "quiz": {
+        "id": "q_nestjs_prisma",
+        "lessonId": "l_nest_2",
+        "title": "NestJS & Prisma Assessment",
+        "passPct": 70,
+        "items": [
+          {
+            "q": "What ensures incoming request bodies match expected DTO types in NestJS?",
+            "options": ["ValidationPipe", "Helmet", "CookieParser", "CORS"],
+            "answerIndex": 0
+          },
+          {
+            "q": "Which Prisma constraint prevents duplicate enrollments for the same user and course?",
+            "options": ["@@index", "@@unique([userId, courseId])", "@default", "@updatedAt"],
+            "answerIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c_postgres_sql",
+      "title": "PostgreSQL Performance & Analytics SQL",
+      "subtitle": "Indexing, window functions, CTEs & telemetry queries",
+      "desc": "Master PostgreSQL query planning, B-tree and GIN indexes, window functions, and event analytics for high-throughput SaaS apps.",
+      "level": "INTERMEDIATE",
+      "skills": ["PostgreSQL", "SQL"],
+      "tags": ["database", "postgresql", "analytics", "performance"],
+      "thumbUrl": "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&w=800&q=80",
+      "authorId": "u_instructor_1",
+      "lessons": [
+        {
+          "id": "l_pg_1",
+          "title": "Indexes & Execution Plans with EXPLAIN ANALYZE",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4",
+          "contentMd": "# Query Optimization\n\nRead PostgreSQL execution plans and pick the right composite indexes for interaction logs.",
+          "order": 1,
+          "durationS": 90
+        }
+      ],
+      "quiz": {
+        "id": "q_postgres_sql",
+        "lessonId": "l_pg_1",
+        "title": "PostgreSQL Optimization Quiz",
+        "passPct": 70,
+        "items": [
+          {
+            "q": "Which PostgreSQL command executes a query and shows actual timing per node?",
+            "options": ["SHOW STATUS", "EXPLAIN ANALYZE", "DESCRIBE TABLE", "VACUUM FULL"],
+            "answerIndex": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "c_docker_sys",
+      "title": "Docker, Redis & Distributed System Design",
+      "subtitle": "Containerize microservices, queues & search engines",
+      "desc": "Learn container orchestration with Docker Compose, caching and background job queues with Redis, and search indexing patterns.",
+      "level": "ADVANCED",
+      "skills": ["Docker", "System Design"],
+      "tags": ["devops", "docker", "redis", "microservices"],
+      "thumbUrl": "https://images.unsplash.com/photo-1605745341112-85968b19335b?auto=format&fit=crop&w=800&q=80",
+      "authorId": "u_instructor_1",
+      "lessons": [
+        {
+          "id": "l_doc_1",
+          "title": "Multi-Service Docker Compose & Healthchecks",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+          "contentMd": "# Service Orchestration\n\nWire PostgreSQL, Redis, Meilisearch, NestJS, FastAPI, and Next.js cleanly using `depends_on` health checks.",
+          "order": 1,
+          "durationS": 100
+        }
+      ],
+      "quiz": {
+        "id": "q_docker_sys",
+        "lessonId": "l_doc_1",
+        "title": "Distributed Systems Quiz",
+        "passPct": 70,
+        "items": [
+          {
+            "q": "Why separate an ML recommender into its own microservice?",
+            "options": [
+              "Independent scaling, Python ML ecosystem, and decoupled iteration",
+              "To duplicate all user passwords",
+              "To avoid HTTP APIs",
+              "To disable caching"
+            ],
+            "answerIndex": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "c_nlp_transformers",
+      "title": "Applied NLP & Semantic Search",
+      "subtitle": "Embeddings, vector similarity, and search ranking",
+      "desc": "Go beyond keyword matching using text embeddings, hybrid BM25 + semantic retrieval, and evaluation metrics like NDCG and Recall@K.",
+      "level": "ADVANCED",
+      "skills": ["Python", "NLP", "Deep Learning", "Machine Learning"],
+      "tags": ["nlp", "embeddings", "search", "ai"],
+      "thumbUrl": "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=800&q=80",
+      "authorId": "u_instructor_1",
+      "lessons": [
+        {
+          "id": "l_nlp_1",
+          "title": "Dense Embeddings vs Sparse TF-IDF",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerFun.mp4",
+          "contentMd": "# Semantic Retrieval\n\nUnderstand when sparse lexical matching outperforms dense embeddings and how reciprocal rank fusion combines both.",
+          "order": 1,
+          "durationS": 115
+        }
+      ],
+      "quiz": {
+        "id": "q_nlp_transformers",
+        "lessonId": "l_nlp_1",
+        "title": "Applied NLP Quiz",
+        "passPct": 70,
+        "items": [
+          {
+            "q": "Which metric evaluates ranked recommendation quality considering position?",
+            "options": ["NDCG@K", "TCP Window", "RGB Contrast", "Heap Size"],
+            "answerIndex": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "c_data_viz",
+      "title": "Interactive Data Visualization & Product Analytics",
+      "subtitle": "Design funnels, CTR dashboards & cohort retention charts",
+      "desc": "Turn raw user interaction logs into actionable product metrics: CTR, enrollment conversion, completion rates, and cohort retention.",
+      "level": "BEGINNER",
+      "skills": ["Data Visualization", "Python", "SQL"],
+      "tags": ["analytics", "metrics", "charts", "product"],
+      "thumbUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80",
+      "authorId": "u_instructor_1",
+      "lessons": [
+        {
+          "id": "l_viz_1",
+          "title": "LMS Funnel Metrics: CTR to Completion",
+          "videoUrl": "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoy.mp4",
+          "contentMd": "# Product Analytics\n\nMeasure discovery effectiveness using impression-to-click CTR and enroll-to-certificate completion rates.",
+          "order": 1,
+          "durationS": 85
+        }
+      ],
+      "quiz": {
+        "id": "q_data_viz",
+        "lessonId": "l_viz_1",
+        "title": "Analytics & Metrics Check",
+        "passPct": 70,
+        "items": [
+          {
+            "q": "What does Recommendation CTR measure?",
+            "options": [
+              "Clicks on recommended courses divided by recommendation impressions/views",
+              "Total database rows",
+              "Video frame rate",
+              "Server memory usage"
+            ],
+            "answerIndex": 0
+          }
+        ]
+      }
+    }
+  ],
+  "enrollments": [
+    { "id": "e_1", "userId": "u_student_1", "courseId": "c_python_ml", "status": "ACTIVE" },
+    { "id": "e_2", "userId": "u_student_2", "courseId": "c_python_ml", "status": "COMPLETED" },
+    { "id": "e_3", "userId": "u_student_2", "courseId": "c_fastapi_reco", "status": "ACTIVE" },
+    { "id": "e_4", "userId": "u_student_2", "courseId": "c_nlp_transformers", "status": "ACTIVE" },
+    { "id": "e_5", "userId": "u_student_3", "courseId": "c_python_ml", "status": "COMPLETED" },
+    { "id": "e_6", "userId": "u_student_3", "courseId": "c_fastapi_reco", "status": "COMPLETED" },
+    { "id": "e_7", "userId": "u_student_3", "courseId": "c_data_viz", "status": "ACTIVE" },
+    { "id": "e_8", "userId": "u_student_4", "courseId": "c_nextjs_ts", "status": "COMPLETED" },
+    { "id": "e_9", "userId": "u_student_4", "courseId": "c_nestjs_prisma", "status": "ACTIVE" }
+  ],
+  "ratings": [
+    { "userId": "u_student_2", "courseId": "c_python_ml", "stars": 5, "comment": "Crystal clear ML pipeline walkthrough!" },
+    { "userId": "u_student_3", "courseId": "c_python_ml", "stars": 5, "comment": "Best practical scikit-learn intro." },
+    { "userId": "u_student_3", "courseId": "c_fastapi_reco", "stars": 5, "comment": "Hybrid recommender code works right away." },
+    { "userId": "u_student_4", "courseId": "c_nextjs_ts", "stars": 4, "comment": "Clean App Router patterns." },
+    { "userId": "u_student_4", "courseId": "c_nestjs_prisma", "stars": 5, "comment": "Great RBAC and Prisma examples." }
+  ],
+  "interactions": [
+    { "userId": "u_student_1", "courseId": "c_python_ml", "event": "view" },
+    { "userId": "u_student_1", "courseId": "c_python_ml", "event": "enroll" },
+    { "userId": "u_student_1", "courseId": "c_python_ml", "event": "start_lesson" },
+    { "userId": "u_student_2", "courseId": "c_python_ml", "event": "enroll" },
+    { "userId": "u_student_2", "courseId": "c_python_ml", "event": "finish_lesson" },
+    { "userId": "u_student_2", "courseId": "c_fastapi_reco", "event": "enroll" },
+    { "userId": "u_student_2", "courseId": "c_nlp_transformers", "event": "view" },
+    { "userId": "u_student_2", "courseId": "c_nlp_transformers", "event": "enroll" },
+    { "userId": "u_student_3", "courseId": "c_python_ml", "event": "enroll" },
+    { "userId": "u_student_3", "courseId": "c_fastapi_reco", "event": "enroll" },
+    { "userId": "u_student_3", "courseId": "c_data_viz", "event": "enroll" },
+    { "userId": "u_student_4", "courseId": "c_nextjs_ts", "event": "enroll" },
+    { "userId": "u_student_4", "courseId": "c_nestjs_prisma", "event": "enroll" },
+    { "userId": "u_student_4", "courseId": "c_postgres_sql", "event": "wishlist" },
+    { "userId": "u_student_3", "courseId": "c_docker_sys", "event": "view" }
+  ],
+  "careerPaths": [
+    {
+      "id": "path_ai_eng",
+      "name": "Full-Stack AI Engineer",
+      "targetSkills": ["Python", "Machine Learning", "FastAPI", "NLP", "Deep Learning", "Next.js", "TypeScript", "Docker"]
+    },
+    {
+      "id": "path_backend_arch",
+      "name": "Backend Platform Architect",
+      "targetSkills": ["TypeScript", "NestJS", "PostgreSQL", "SQL", "Docker", "System Design"]
+    },
+    {
+      "id": "path_data_sci",
+      "name": "Applied Data Scientist",
+      "targetSkills": ["Python", "Machine Learning", "Data Visualization", "SQL", "NLP"]
+    }
+  ]
+}
